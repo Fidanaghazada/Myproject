@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+
+body {
+  background: linear-gradient(180deg, #b5e48c, #76c893);
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+.header {
+  text-align: center;
+  padding: 20px;
+  background-color: #ffffffcc;
+}
+
+#username { padding: 10px; border-radius: 10px; border: 1px solid #7cb342; font-size: 1em; }
+#saveName { background-color: #4caf50; border: none; color: white; padding: 10px 15px; margin-left: 5px; border-radius: 10px; cursor: pointer; }
+#saveName:hover { background-color: #43a047; }
+
+#gardenName { text-align: center; color: #1b5e20; font-size: 2em; margin-top: 15px; }
+.hidden { display: none; }
+
+.main { display: flex; justify-content: space-between; padding: 20px; }
+.left { width: 70%; }
+.right {
+  width: 25%;
+  background: #ffffffaa;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  height: 80vh;
+  overflow-y: auto;
+}
+
+.input-area { text-align: center; margin-bottom: 20px; }
+select, textarea, button { margin: 8px; padding: 10px; border-radius: 10px; border: none; font-size: 1em; }
+textarea { width: 300px; height: 100px; resize: none; }
+button { background-color: #4caf50; color: white; cursor: pointer; font-weight: bold; transition: background 0.3s ease; }
+button:hover { background-color: #43a047; }
+
+#garden {
+  position: relative;
+  margin-top: 20px;
+  height: 450px;
+  border-top: 4px solid #388e3c;
+  overflow: hidden;
+  background: linear-gradient(to top, #a5d6a7 40%, #c8e6c9 100%);
+  border-radius: 20px;
+}
+
+.plant { position: absolute; bottom: 0; animation: grow 1s ease-out forwards; transition: transform 0.4s ease; }
+@keyframes grow { from { transform: scale(0) translateY(100px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+.plant-buttons { 
+  position: absolute; 
+  bottom: 80px; 
+  display: flex; 
+  gap: 3px; 
+  justify-content: center; 
+  width: 100%; 
+  opacity: 0; 
+  transition: opacity 0.3s;
+}
+
+.plant:hover .plant-buttons { 
+  opacity: 1; 
+}
+
+.plant button { 
+  background-color: rgba(255,255,255,0.7); 
+  color: #2e2e2e; 
+  font-size: 0.6em; /* daha kiçik düymə */ 
+  border-radius: 6px; 
+  border: none; 
+  cursor: pointer; 
+  padding: 2px 5px; 
+  transition: transform 0.2s; 
+}
+
+.plant button:hover { 
+  transform: scale(1.2); 
+}
+
+@keyframes drop {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(60px); }
+}
