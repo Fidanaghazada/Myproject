@@ -1,77 +1,126 @@
-const saveNameBtn = document.getElementById("saveName");
-const gardenName = document.getElementById("gardenName");
-const usernameInput = document.getElementById("username");
-const plantBtn = document.getElementById("plantBtn");
-const garden = document.getElementById("garden");
-const messageList = document.getElementById("messageList");
-const birdSound = document.getElementById("birdSound");
+const feelingInput = document.getElementById("feelingInput");
+const plantButton = document.getElementById("plantButton");
+const shareButton = document.getElementById("shareButton");
+const plantsContainer = document.getElementById("plants");
+const feelingsList = document.getElementById("feelingsList");
+const feelingSelect = document.getElementById("feelingSelect");
+const plantCount = document.getElementById("plantCount");
+const feelingCount = document.getElementById("feelingCount");
+const medCount = document.getElementById("medCount");
+const medCircle = document.getElementById("meditationCircle");
+const medText = document.getElementById("meditationText");
+const startMed = document.getElementById("startMeditation");
+const currentFeeling = document.getElementById("currentFeeling");
 
-// Bağ adı
-saveNameBtn.addEventListener("click", () => {
-  const name = usernameInput.value.trim();
-  if(!name){ alert("Zəhmət olmasa adını yaz 💚"); return; }
-  gardenName.textContent = `${name}'ın Bağı 🌿`;
-  gardenName.classList.remove("hidden");
-  document.querySelector(".header").style.display = "none";
-});
+let feelings = JSON.parse(localStorage.getItem("feelings")) || [];
+let totalPlants = parseInt(localStorage.getItem("plantCount")) || 0;
+let meditationTimes = parseInt(localStorage.getItem("medCount")) || 0;
 
-// Bitki əkilməsi
-plantBtn.addEventListener("click", () => {
-  const feeling = document.getElementById("feeling").value;
-  const message = document.getElementById("message").value.trim();
-  if(!message){ alert("Hissini yazmadan bitki əkə bilməzsən 🌱"); return; }
+const moodData = {
+  xoşbəxt: { emoji: "🌸", desc: "Gül açan çiçək", anim: "grow" },
+  hüzünlü: { emoji: "🌧️", desc: "Bulud və yağış", anim: "fall" },
+  sakit: { emoji: "🌿", desc: "Yaşıl yarpaq", anim: "grow" },
+  ümidli: { emoji: "🍀", desc: "Dördyarpaq yonca", anim: "grow" },
+  sevincli: { emoji: "🌻", desc: "Günəbaxan", anim: "grow" },
+  düşüncəli: { emoji: "🌾", desc: "Qızılı buğda", anim: "grow" },
+  dərin: { emoji: "🍃", desc: "Küləkli yarpaq", anim: "grow" },
+};
 
-  const plants = { "sevincli":"🌻", "hüzünlü":"🌧️", "təəssüf":"🍂", "həyəcanlı":"🌸" };
-  const plant = document.createElement("div");
-  plant.classList.add("plant");
-  plant.style.left = Math.random()*90 + "%";
-
-  // Başlanğıc ölçü
-  let currentSize = Math.random()*40 + 30;
-  plant.style.fontSize = currentSize + "px";
-  plant.textContent = plants[feeling];
-
-  const buttonsDiv = document.createElement("div");
-  buttonsDiv.classList.add("plant-buttons");
-  const waterBtn = document.createElement("button"); waterBtn.textContent="💧 Sula";
-  const removeBtn = document.createElement("button"); removeBtn.textContent="❌ Sil";
-  buttonsDiv.appendChild(waterBtn); buttonsDiv.appendChild(removeBtn);
-  plant.appendChild(buttonsDiv);
-  garden.appendChild(plant);
-
-  // Tarixi əlavə et
-  const now = new Date();
-  const timeStr = now.toLocaleString();
-  const li = document.createElement("li");
-  li.classList.add("messageItem");
-  li.innerHTML = `<span>${plants[feeling]} ${message}</span> <span class="messageTime">${timeStr}</span>`;
-  messageList.appendChild(li);
-
-  // Sula effekti: hər klikdə bir az böyüsün
-  waterBtn.addEventListener("click", ()=>{
-    currentSize *= 1.1; // 10% böyüyür
-    plant.style.fontSize = currentSize + "px";
-    birdSound.currentTime = 0; birdSound.play(); // quş səsləri
-    createWaterDrop(plant);
-  });
-
-  // Sil effekti
-  removeBtn.addEventListener("click", ()=>{
-    plant.style.transition="opacity 0.6s, transform 0.6s";
-    plant.style.opacity="0"; plant.style.transform="scale(0)";
-    setTimeout(()=>{ garden.removeChild(plant); messageList.removeChild(li); },600);
-  });
-
-  document.getElementById("message").value="";
-});
-
-// Su damlası effekti
-function createWaterDrop(plant){
-  const drop = document.createElement("div");
-  drop.classList.add("water-drop");
-  drop.textContent="💧";
-  drop.style.left = Math.random()*30 + "%";
-  drop.style.bottom = "40px";
-  plant.appendChild(drop);
-  setTimeout(()=>{ drop.remove(); },1000);
+function updateStats() {
+  feelingCount.textContent = feelings.length;
+  plantCount.textContent = totalPlants;
+  medCount.textContent = meditationTimes;
 }
+
+function renderFeelings() {
+  feelingsList.innerHTML = "";
+  feelings.forEach((msg) => {
+    const li = document.createElement("li");
+    li.textContent = msg;
+    feelingsList.appendChild(li);
+  });
+}
+
+function plantFeeling() {
+  const text = feelingInput.value.trim();
+  const selectedMood = feelingSelect.value;
+
+  if (!text) return alert("Zəhmət olmasa hissini yaz 🌱");
+  if (!selectedMood) return alert("Əvvəl hissini seç 🌸");
+
+  const { emoji, desc, anim } = moodData[selectedMood];
+  currentFeeling.innerHTML = `Sənin hissin: ${emoji} <b>${selectedMood}</b> — ${desc}`;
+
+  const plant = document.createElement("div");
+  plant.classList.add("plant", anim);
+  plant.textContent = emoji;
+
+  // Hüzünlü olan yuxarıdan düşsün, digərləri yerdən çıxsın
+  if (selectedMood === "hüzünlü") {
+    plant.style.top = Math.random() * 20 + "%";
+  } else {
+    plant.style.bottom = Math.random() * 30 + "%";
+  }
+  plant.style.left = Math.random() * 90 + "%";
+
+  plantsContainer.appendChild(plant);
+
+  feelings.push(`${emoji} ${selectedMood}: ${text}`);
+  totalPlants++;
+  localStorage.setItem("feelings", JSON.stringify(feelings));
+  localStorage.setItem("plantCount", totalPlants);
+
+  feelingInput.value = "";
+  renderFeelings();
+  updateStats();
+}
+
+function shareFeelings() {
+  if (!feelings.length) return alert("Paylaşmaq üçün heç nə yoxdur 🌱");
+  const text = feelings.join("\n");
+  navigator.clipboard.writeText(`🌿 Mənim hisslərim:\n${text}`);
+  alert("Hisslərin kopyalandı! 🌿");
+}
+
+function startMeditation() {
+  meditationTimes++;
+  localStorage.setItem("medCount", meditationTimes);
+  updateStats();
+
+  medCircle.style.animation = "breathe 3s infinite";
+  const phases = ["Nəfəs al...", "Saxla...", "Ver..."];
+  let i = 0;
+  medText.textContent = phases[i];
+  const interval = setInterval(() => {
+    i = (i + 1) % phases.length;
+    medText.textContent = phases[i];
+  }, 3000);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    medCircle.style.animation = "none";
+    medText.textContent = "Bitdi 🌿";
+  }, 15000);
+}
+
+plantButton.addEventListener("click", plantFeeling);
+shareButton.addEventListener("click", shareFeelings);
+startMed.addEventListener("click", startMeditation);
+
+renderFeelings();
+updateStats();
+ // Hissləri sıfırlamaq üçün
+function resetGarden() {
+  if (confirm("Bütün hisslər və bitkilər silinsin? 🌿")) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+
+const resetBtn = document.createElement("button");
+resetBtn.textContent = "🧹 Sıfırla";
+resetBtn.style.background = "#d32f2f";
+resetBtn.style.width = "100%";
+resetBtn.style.marginTop = "10px";
+resetBtn.addEventListener("click", resetGarden);
+document.getElementById("sidebar").appendChild(resetBtn);

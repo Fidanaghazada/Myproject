@@ -1,42 +1,77 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Duyğular Bağı 🌿</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duyğular bağı 🌿</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="header">
-    <input type="text" id="username" placeholder="Adını yaz..." />
-    <button id="saveName">Bağımı yarat 🌱</button>
-  </div>
+  <header>
+    <h1>🌿 Duyğular Bağı</h1>
+    <div id="stats">
+      🌱 Bitkilər: <span id="plantCount">0</span> |
+      💬 Hisslər: <span id="feelingCount">0</span> |
+      🧘‍♀️ Meditasiya: <span id="medCount">0</span>
+    </div>
+  </header>
 
-  <h1 id="gardenName" class="hidden"></h1>
-
-  <div class="main">
-    <div class="left">
-      <div class="input-area">
-        <select id="feeling">
-          <option value="sevincli">😊 Sevincli</option>
-          <option value="hüzünlü">😢 Hüzünlü</option>
-          <option value="təəssüf">😔 Təəssüf</option>
-          <option value="həyəcanlı">😄 Həyəcanlı</option>
-        </select>
-        <textarea id="message" placeholder="Hisslərini bura yaz..."></textarea>
-        <button id="plantBtn">Ək!</button>
+  <main>
+    <section id="garden">
+      <div id="sky">
+        <div id="sun"></div>
+        <div class="cloud" id="cloud1"></div>
+        <div class="cloud" id="cloud2"></div>
       </div>
+      <div id="mountains"></div>
+      <div id="river"></div>
+      <div id="grass"></div>
+      <div id="plants"></div>
+    </section>
 
-      <div id="garden"></div>
-    </div>
+    <aside id="sidebar">
+      <h2>📖 Hisslərim</h2>
+      <ul id="feelingsList"></ul>
 
-    <div class="right">
-      <h2>💬 Yazdıqların</h2>
-      <ul id="messageList"></ul>
-    </div>
-  </div>
+      <select id="feelingSelect">
+        <option value="">Hissini seç...</option>
+        <option value="xoşbəxt">🌸 Xoşbəxtlik</option>
+        <option value="hüzünlü">🌧️ Hüzün</option>
+        <option value="sakit">🌿 Sakitlik</option>
+        <option value="ümidli">🍀 Ümid</option>
+        <option value="sevincli">🌻 Sevinc</option>
+        <option value="düşüncəli">🌾 Düşüncə</option>
+        <option value="dərin">🍃 Dərinlik</option>
+      </select>
 
-  <audio id="birdSound" src="https://www.soundjay.com/nature/bird-1.mp3"></audio>
+      <textarea id="feelingInput" placeholder="Bugün necə hiss edirsən?"></textarea>
+      <button id="plantButton">Ək 🌱</button>
+      <button id="shareButton">🔗 Paylaş</button>
 
+      <div id="currentFeeling"></div>
+
+      <h3>🧘‍♀️ Meditasiya</h3>
+      <div id="meditationCircle"></div>
+      <div id="meditationText">Nəfəs al...</div>
+      <button id="startMeditation">Başla</button>
+
+      <h3>🌼 Hiss Cədvəli</h3>
+      <div id="legend">
+        <p>🌸 Xoşbəxtlik — Gül açan çiçək</p>
+        <p>🌿 Sakitlik — Yaşıl yarpaq</p>
+        <p>🌧️ Hüzün — Bulud və yağış</p>
+        <p>🍀 Ümid — Dördyarpaq yonca</p>
+        <p>🌻 Sevinc — Günəbaxan</p>
+        <p>🍃 Dərinlik — Küləkli yarpaq</p>
+        <p>🌾 Düşüncə — Qızılı buğda</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>© 2025 Duyğular Bağı — Öz təbiətini yaşa 🌾</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
